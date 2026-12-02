@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>편진호 | 골프·야구 & 레저스포츠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: rgba(17, 27, 46, 0.78);
+      --surface-hover: rgba(25, 40, 68, 0.95);
+      --primary: #10b981;     /* 필드·그라운드 그린 */
+      --secondary: #38bdf8;   /* 하늘·스카이 블루 */
+      --accent: #f59e0b;      /* 포인트 골드·앰버 */
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --glow: rgba(16, 185, 129, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, var(--glow), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08), transparent 45%);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 13, 25, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 92px 24px 56px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #34d399, #38bdf8, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #04101e;
+      box-shadow: 0 10px 25px -8px rgba(16, 185, 129, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+    }
+
+    /* 하이라이트 스탯 */
+    .stats {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 섹션 공통 */
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 68px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.35);
+      background: var(--surface-hover);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .tag.gold {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+    }
+
+    .tag.green {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* 갤러리 프리뷰 카드 */
+    .photo-box {
+      height: 170px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 문의 박스 */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        padding-top: 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#" class="logo">PYEON JINHO</a>
+      <div class="nav-links">
+        <a href="#about">소개</a>
+        <a href="#sports">종목</a>
+        <a href="#gallery">모먼트</a>
+        <a href="#contact">문의</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="badge">GOLF · BASEBALL · LEISURE LIFESTYLE</div>
+      <h1>
+        필드와 그라운드를 즐기는<br />
+        <span class="gradient-text">레저스포츠 플레이어 편진호</span>
+      </h1>
+      <p>
+        푸른 페어웨이 위의 집중력부터 그라운드에서 터지는 팀워크와 에너지까지.
+        골프와 야구를 중심으로 다양한 레저스포츠를 즐기며 활기찬 일상을 기록합니다.
+      </p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">함께 라운드 · 경기하기</a>
+        <a href="#sports" class="btn btn-ghost">주력 종목 보기</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num">GOLF</div>
+        <div class="stat-label">필드 라운드 &amp; 스윙 연구</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">BASEBALL</div>
+        <div class="stat-label">그라운드 열정 &amp; 팀 플레이</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">LEISURE</div>
+        <div class="stat-label">계절별 아웃도어 · 액티비티</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">OPEN</div>
+        <div class="stat-label">조인 · 친선 경기 · 모임 환영</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="section-header">
+        <div class="section-kicker">ABOUT PYEON JINHO</div>
+        <h2>자기소개</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="tag green">LIFESTYLE</span>
+          <h3>몸을 움직일 때 가장 살아납니다</h3>
+          <p>
+            일상의 리듬을 깨우는 가장 확실한 방법은 필드나 구장으로 나가는 일이라고 믿습니다.
+            계절과 날씨에 맞춰 땀 흘리고 웃을 수 있는 스포츠 라이프를 추구합니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">MINDSET</span>
+          <h3>꾸준함과 매너를 중시합니다</h3>
+          <p>
+            한 타 한 타 호흡을 가다듬는 골프의 침착함과, 동료와 함께 뛰는 야구의 호흡을 모두 좋아합니다.
+            승패를 떠나 즐겁고 안전한 스포츠 문화를 함께 만들고 싶습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sports">
+      <div class="section-header">
+        <div class="section-kicker">FAVORITE SPORTS</div>
+        <h2>주요 레저스포츠</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="tag green">FIELD &amp; SCREEN</span>
+          <h3>골프 (Golf)</h3>
+          <p>
+            탁 트인 코스를 걸으며 나만의 템포를 찾아가는 매력에 빠져 있습니다.
+            필드 라운드는 물론 스크린 연습으로 일관된 스윙을 만들어가고 있습니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag gold">DIAMOND &amp; TEAM</span>
+          <h3>야구 (Baseball)</h3>
+          <p>
+            공이 배트에 맞는 손맛과 그라운드 위 긴장감을 사랑합니다.
+            캐치볼과 타격 훈련, 경기 참여를 통해 팀 스포츠만의 짜릿함을 즐깁니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">OUTDOOR LEISURE</span>
+          <h3>다양한 레저스포츠</h3>
+          <p>
+            골프와 야구 외에도 러닝, 등산, 캠핑 등 시즌별 레저 활동을 즐기며
+            체력과 컨디션을 끌어올리고 새로운 경험을 넓혀가고 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-header">
+        <div class="section-kicker">MOMENTS &amp; LOGS</div>
+        <h2>활동 기록 &amp; 모먼트</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="photo-box">
+            <!-- 사진 넣을 때 아래 주석을 풀고 이미지 주소를 넣으세요 -->
+            <!-- <img src="golf.jpg" alt="골프 라운드 사진" /> -->
+            <span>GOLF MOMENT PHOTO</span>
+          </div>
+          <h3>골프 라운드 기록</h3>
+          <p>[베스트 스코어, 자주 가는 골프장, 기억에 남는 버디·라운드를 적어보세요.]</p>
+        </div>
+        <div class="card">
+          <div class="photo-box">
+            <!-- <img src="baseball.jpg" alt="야구 경기 사진" /> -->
+            <span>BASEBALL MOMENT PHOTO</span>
+          </div>
+          <h3>야구 경기 &amp; 연습 기록</h3>
+          <p>[선호 포지션, 안타/호수비 기억, 함께 뛰는 팀 이야기를 적어보세요.]</p>
+        </div>
+        <div class="card">
+          <div class="photo-box">
+            <!-- <img src="leisure.jpg" alt="레저 활동 사진" /> -->
+            <span>LEISURE MOMENT PHOTO</span>
+          </div>
+          <h3>기타 레저 활동</h3>
+          <p>[최근 다녀온 여행, 아웃도어 액티비티, 다음 목표를 적어보세요.]</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-header">
+        <div class="section-kicker">CONNECT</div>
+        <h2>연락 및 함께하기</h2>
+      </div>
+      <div class="contact-box">
+        <div>
+          <p style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">
+            골프 조인 · 야구 경기 · 레저 모임 언제든 편하게 연락 주세요
+          </p>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            이메일: [your-email@example.com] &nbsp;·&nbsp; 인스타그램: [@your_id]
+          </p>
+        </div>
+        <a href="mailto:[your-email@example.com]" class="btn btn-primary">연락하기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> 편진호. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
